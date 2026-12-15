@@ -1,0 +1,62 @@
+/* Police et fond de page */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f6f3fb;
+    color: #231a33;
+}
+.text-accent { color: #7b4bd6; }
+
+/* Bandeau violet */
+.hero { background: #43215f; color: #fff; }
+.hero-label {
+    color: #ffc89e;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Boutons */
+.btn-peach { background: #ffd3ae; color: #3b1d55; border: none; }
+.btn-peach:hover { background: #ffc28e; color: #3b1d55; }
+.btn-soft { background: #efe7fc; color: #5b2fb0; border: none; font-weight: 600; }
+.btn-soft:hover { background: #e2d4fa; color: #5b2fb0; }
+
+/* Champs du formulaire de filtres */
+.form-control, .form-select { border-color: #e1dcea; }
+
+/* En-tête du tableau */
+.table-head th {
+    background: #f4effc;
+    color: #6b6480;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border: 0;
+    padding-top: .9rem;
+    padding-bottom: .9rem;
+}
+
+/* Étiquettes arrondies (pastilles) */
+.pill {
+    display: inline-block;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.pill-category { background: #efe7fc; color: #6b3fc0; }
+.pill-todo     { background: #efedf3; color: #5d566e; }
+.pill-progress { background: #fdeacf; color: #a1561a; }
+.pill-done     { background: #dcf2e4; color: #2c7a4b; }
+.pill-urgent   { background: #fde3e7; color: #c22a45; }
+
+/* Pagination violette */
+.pagination {
+    --bs-pagination-color: #5b2fb0;
+    --bs-pagination-border-color: #e4dcf3;
+    --bs-pagination-hover-color: #5b2fb0;
+    --bs-pagination-active-bg: #6a35c9;
+    --bs-pagination-active-border-color: #6a35c9;
+}
