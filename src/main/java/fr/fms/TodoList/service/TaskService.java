@@ -4,11 +4,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import fr.fms.TodoList.dao.CategoryRepository;
 import fr.fms.TodoList.dao.TaskRepository;
 import fr.fms.TodoList.entities.Task;
 import fr.fms.TodoList.exceptions.TaskNotFoundException;
 import lombok.extern.slf4j.Slf4j;
+
+/**
+ * Service des tâches : contient les règles métier
+ * et fait le lien entre le contrôleur et TaskRepository.
+ */
 
 @Service // dit à Spring c'est le chef donc fabrique-le au démarrage
 @Slf4j //une annotation Lombok qui crée pour vous un objet log, pour écrire dans la console
@@ -20,7 +24,7 @@ public class TaskService {
     private final TaskRepository taskRepository;
       // attribut ; On installe une boîte dans la classe. Elle s'appelle taskRepository, et pour l'instant, elle est vide. Elle restera là tant que l'objet existe
 
-    public TaskService(TaskRepository taskRepository, CategoryRepository categoryRepository) { //constructeur : on reçoit les magasiniers du vendeur
+    public TaskService(TaskRepository taskRepository) { //constructeur : on reçoit les magasiniers du vendeur
         this.taskRepository = taskRepository; //on met le magasinier dans la boîte de la classe
     }
 
