@@ -3,12 +3,17 @@ package fr.fms.TodoList.web;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+
 import fr.fms.TodoList.entities.Task;
 import fr.fms.TodoList.service.CategoryService;
 import fr.fms.TodoList.service.TaskService;
+import jakarta.validation.Valid;
 
 //Le contrôleur parle au service, jamais directement au repository
 
@@ -49,6 +54,37 @@ public class TaskController {
 
         return "tasks";
         //Spring (avec Thymeleaf) va chercher le fichier src/main/resources/templates/tasks.html pour l'afficher dans le navigateur
+    }
+
+    /**
+     * F5 - Affiche le formulaire vide pour ajouter une tâche.
+     * @param model le colis envoyé à la page
+     * @return la page du formulaire
+     */
+    @GetMapping("/task/new") //quand on clique sur « Ajouter une tâche » : afficher le formulaire
+    public String newTask(Model model) { //une tâche vide, que le formulaire va remplir. Son état vaut déjà todo, grâce à = Status.todo dans l'entité
+        model.addAttribute("task", new Task());                                // une tâche vide à remplir
+        model.addAttribute("categories", categoryService.getAllCategories());  // pour la liste déroulante
+        return "task-form";
+    }
+
+    /**
+     * F5/F8 - Reçoit le formulaire rempli, le vérifie, puis enregistre la tâche.
+     * @param task la tâche remplie par l'utilisateur
+     * @param bindingResult le carnet où Spring note les erreurs de validation
+     * @param model le colis envoyé à la page
+     * @return le formulaire avec les erreurs, ou la liste si tout est bon
+     */
+    @PostMapping("/task/save") //quand on clique sur « Enregistrer » : recevoir le formulaire
+    public String saveTask(@Valid @ModelAttribute("task") Task task, //Spring remplit tout seul une Task avec les champs du formulaire
+                        BindingResult bindingResult, //le carnet des erreurs
+                        Model model) {
+        if (bindingResult.hasErrors()) {    //« y a-t-il des erreurs dans le carnet ? » : si oui, on renvoie le formulaire                                    // une règle n'est pas respectée
+            model.addAttribute("categories", categoryService.getAllCategories()); //le formulaire réaffiché a de nouveau besoin de la liste déroulante
+            return "task-form";                                                // on réaffiche le formulaire
+        }
+        taskService.saveTask(task);                                            // tout est bon : on enregistre
+        return "redirect:/tasks";    //si tout va bien, on renvoie le navigateur vers la liste                                           // et on retourne à la liste
     }
 
 }

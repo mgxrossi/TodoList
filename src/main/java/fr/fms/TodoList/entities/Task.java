@@ -2,6 +2,8 @@ package fr.fms.TodoList.entities;
 
 import java.time.LocalDate;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -42,6 +44,7 @@ public class Task {
 
     /** Date d'échéance : le jour où la tâche doit être réalisée. */
     @NotNull(message = "La date d'échéance est obligatoire")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate dueDate;
 
     /** true si la tâche est urgente, false sinon. */
@@ -57,5 +60,6 @@ public class Task {
     @ManyToOne
     @ToString.Exclude
     private Category category;
+
 }
 
