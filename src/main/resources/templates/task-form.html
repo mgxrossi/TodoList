@@ -24,7 +24,7 @@
             <!-- Le titre change selon qu'on ajoute ou qu'on modifie -->
             <h1 class="h4 fw-bold mb-4" th:text="${task.id == null} ? 'Nouvelle tâche' : 'Modifier la tâche'"></h1>
 
-            <form th:action="@{/task/save}" th:object="${task}" method="post">
+            <form th:action="@{/task/save}" th:object="${task}" method="post"> <!--le formulaire travaille sur la tâche task mise dans le colis-->
 
                 <!-- L'id, caché : vide pour un ajout, rempli pour une modification -->
                 <input type="hidden" th:field="*{id}">

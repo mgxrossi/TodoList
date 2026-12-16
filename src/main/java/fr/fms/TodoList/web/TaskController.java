@@ -6,11 +6,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 
 import fr.fms.TodoList.entities.Task;
+import fr.fms.TodoList.exceptions.TaskNotFoundException;
 import fr.fms.TodoList.service.CategoryService;
 import fr.fms.TodoList.service.TaskService;
 import jakarta.validation.Valid;
@@ -85,6 +86,45 @@ public class TaskController {
         }
         taskService.saveTask(task);                                            // tout est bon : on enregistre
         return "redirect:/tasks";    //si tout va bien, on renvoie le navigateur vers la liste                                           // et on retourne à la liste
+    }
+
+    /**
+     * F6 - Affiche le formulaire pré-rempli pour modifier une tâche.
+     * @param id l'identifiant de la tâche à modifier
+     * @param model le colis envoyé à la page
+     * @param redirectAttributes pour passer un message à la liste en cas d'erreur
+     * @return le formulaire, ou la liste si la tâche n'existe pas
+     */
+    @GetMapping("/task/edit")
+    public String editTask(@RequestParam Long id, Model model, RedirectAttributes redirectAttributes) {
+        try {
+            model.addAttribute("task", taskService.getTaskById(id));               // la tâche existante
+            model.addAttribute("categories", categoryService.getAllCategories());
+            return "task-form";                                                    // le MÊME formulaire que pour l'ajout
+        } catch (TaskNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());         // « La tâche n°… n'existe pas »
+            return "redirect:/tasks";
+        }
+    }
+
+    /**
+     * F7 - Supprime une tâche, puis revient sur la même page de la liste.
+     * @param id l'identifiant de la tâche à supprimer
+     * @param page la page de la liste où se trouvait l'utilisateur
+     * @param redirectAttributes pour passer le message de résultat à la liste
+     * @return la redirection vers la liste
+     */
+    @GetMapping("/task/delete")
+    public String deleteTask(@RequestParam Long id,
+                            @RequestParam(defaultValue = "0") int page,
+                            RedirectAttributes redirectAttributes) {
+        try {
+            taskService.deleteTask(id);
+            redirectAttributes.addFlashAttribute("success", "Tâche supprimée");
+        } catch (TaskNotFoundException e) {
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/tasks?page=" + page;                                     // on reste sur la même page
     }
 
 }
