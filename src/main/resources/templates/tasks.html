@@ -28,6 +28,13 @@
         <a class="btn btn-peach fw-semibold" th:href="@{/task/new}">+ Ajouter une tâche</a>
     </section>
 
+    <!--
+    Messages après une action
+    th:if : chaque message ne s'affiche que s'il existe
+    -->
+<div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+<div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
     <!-- Carte blanche : filtres + tableau + pagination -->
     <section class="card border-0 shadow-sm rounded-4 overflow-hidden">
 
@@ -43,7 +50,7 @@
                     <label class="form-label small fw-semibold" for="keyword">Rechercher une tâche</label>
                     <div class="input-group">
                         <input type="text" id="keyword" name="keyword" class="form-control"
-                               placeholder="Ex. : projet, facture…">
+                              placeholder="Ex. : projet, facture…">
                         <button type="submit" class="btn btn-soft">Rechercher</button>
                     </div>
                 </div>
@@ -75,6 +82,7 @@
                         <th>Catégorie</th>
                         <th>État</th>
                         <th>Urgence</th>
+                        <th class="text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -91,9 +99,15 @@
                             <span th:if="${task.urgent}" class="pill pill-urgent">● Urgent</span>
                             <span th:unless="${task.urgent}" class="small text-muted">Non urgent</span>
                         </td>
+                        <td class="text-end pe-4">
+                            <a th:href="@{/task/edit(id=${task.id})}" class="btn btn-soft btn-sm">Modifier</a>
+                            <a th:href="@{/task/delete(id=${task.id}, page=${currentPage})}"
+                            class="btn btn-outline-danger btn-sm"
+                            onclick="return confirm('Voulez-vous vraiment supprimer cette tâche ?')">Supprimer</a>
+                        </td>
                     </tr>
                     <tr th:if="${#lists.isEmpty(listTasks)}">
-                        <td colspan="5" class="text-center text-muted py-4">Aucune tâche trouvée</td>
+                        <td colspan="6" class="text-center text-muted py-4">Aucune tâche trouvée</td>
                     </tr>
                 </tbody>
             </table>

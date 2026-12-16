@@ -96,14 +96,14 @@ public class TaskController {
      * @return le formulaire, ou la liste si la tâche n'existe pas
      */
     @GetMapping("/task/edit")
-    public String editTask(@RequestParam Long id, Model model, RedirectAttributes redirectAttributes) {
+    public String editTask(@RequestParam Long id, Model model, RedirectAttributes redirectAttributes) { ////lit l'id dans l'adresse : /task/edit?id=3 donne id = 3
         try {
             model.addAttribute("task", taskService.getTaskById(id));               // la tâche existante
             model.addAttribute("categories", categoryService.getAllCategories());
-            return "task-form";                                                    // le MÊME formulaire que pour l'ajout
+            return "task-form";        //on réutilise le formulaire de l'ajout. Comme la tâche a un id, le titre devient « Modifier la tâche », le champ caché contient l'id, et save() fera un UPDATE                                            // le MÊME formulaire que pour l'ajout
         } catch (TaskNotFoundException e) {
-            redirectAttributes.addFlashAttribute("error", e.getMessage());         // « La tâche n°… n'existe pas »
-            return "redirect:/tasks";
+            redirectAttributes.addFlashAttribute("error", e.getMessage());         // //relit le message écrit dans l'exception « La tâche n°… n'existe pas »
+            return "redirect:/tasks"; // on reste sur la même page
         }
     }
 
@@ -115,16 +115,17 @@ public class TaskController {
      * @return la redirection vers la liste
      */
     @GetMapping("/task/delete")
-    public String deleteTask(@RequestParam Long id,
+    public String deleteTask(@RequestParam Long id, 
                             @RequestParam(defaultValue = "0") int page,
                             RedirectAttributes redirectAttributes) {
-        try {
+        try { //c'est ici qu'on rattrape l'exception lancée par le service
             taskService.deleteTask(id);
             redirectAttributes.addFlashAttribute("success", "Tâche supprimée");
         } catch (TaskNotFoundException e) {
-            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            redirectAttributes.addFlashAttribute("error", e.getMessage()); 
         }
-        return "redirect:/tasks?page=" + page;                                     // on reste sur la même page
+        redirectAttributes.addFlashAttribute("success", "Tâche enregistrée");
+        return "redirect:/tasks?page=" + page;                                     
     }
 
 }
