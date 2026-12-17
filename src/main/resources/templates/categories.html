@@ -35,7 +35,7 @@
                 <label class="form-label small fw-semibold" for="name">Nouvelle catégorie</label>
                 <div class="input-group has-validation">
                     <input type="text" th:field="*{name}" class="form-control" placeholder="Ex. : Loisirs"
-                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                        th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
                     <button type="submit" class="btn btn-peach fw-semibold">+ Ajouter</button>
                     <div class="invalid-feedback" th:errors="*{name}"></div>
                 </div>
