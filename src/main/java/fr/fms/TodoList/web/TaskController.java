@@ -40,11 +40,29 @@ public class TaskController {
      * Affiche la liste des tâches, 5 par page, triées par date d'échéance.
      * @param model le colis envoyé à la page
      * @param page le numéro de la page demandée (0 par défaut = la première)
+    * @param keyword le mot recherché (facultatif)
+    * @param categoryId l'id de la catégorie choisie (facultatif)
+    * @param urgent true = urgentes, false = non urgentes, rien = toutes (facultatif)
      * @return le nom de la page HTML à afficher
      */
     @GetMapping("/tasks")
-    public String tasks(Model model, @RequestParam(defaultValue = "0") int page) {   // Spring vous donne une boite vide (model) et un colis (page) qui contient le numéro de la page demandée. Si le navigateur ne donne pas de numéro, Spring met 0 par défaut
-        Page<Task> tasks = taskService.getAllTasks(page); // la page demandée au service
+    public String tasks(Model model, 
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(required = false) String keyword,
+        @RequestParam(required = false) Long categoryId,
+        @RequestParam(required = false) Boolean urgent) {   // Spring vous donne une boite vide (model) et un colis (page) qui contient le numéro de la page demandée. Si le navigateur ne donne pas de numéro, Spring met 0 par défaut
+        
+            // 1. Choisir la bonne méthode du service, selon le filtre rempli
+    Page<Task> tasks;
+    if (keyword != null && !keyword.isBlank()) {
+        tasks = taskService.searchTasks(keyword.trim(), page);        // F2
+    } else if (categoryId != null) {
+        tasks = taskService.getTasksByCategory(categoryId, page);     // F3
+    } else if (urgent != null) {
+        tasks = taskService.getTasksByUrgent(urgent, page);           // F4
+    } else {
+        tasks = taskService.getAllTasks(page);                        // F1
+    }
         
         model.addAttribute("listTasks", tasks.getContent()); // sort les 5 tâches de la Page et met les tâches dans le colis, sous le nom "listTask"
         model.addAttribute("pages", new int[tasks.getTotalPages()]); // on met le nombre de pages dans le colis, sous le nom "pages", 2 pour 7 tâches
@@ -52,6 +70,11 @@ public class TaskController {
         model.addAttribute("currentPage", page); // on met le numéro de la page affichée dans le colis
         model.addAttribute("categories", categoryService.getAllCategories()); // pour la liste déroulante
         model.addAttribute("totalTasks", tasks.getTotalElements());           // le nombre total de tâches
+
+        // 3. On renvoie les filtres à la page, pour les garder affichés
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("categoryId", categoryId);
+        model.addAttribute("urgent", urgent);
 
         return "tasks";
         //Spring (avec Thymeleaf) va chercher le fichier src/main/resources/templates/tasks.html pour l'afficher dans le navigateur
