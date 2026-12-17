@@ -50,7 +50,7 @@
                     <label class="form-label small fw-semibold" for="keyword">Rechercher une tâche</label>
                     <div class="input-group">
                         <input type="text" id="keyword" name="keyword" class="form-control"
-                              placeholder="Ex. : projet, facture…" th:value="${keyword}">
+                            placeholder="Ex. : projet, facture…" th:value="${keyword}"> <!--le mot tapé reste dans la barre après la recherche-->
                         <button type="submit" class="btn btn-soft">Rechercher</button>
                     </div>
                 </div>
@@ -58,18 +58,20 @@
                     <label class="form-label small fw-semibold" for="categoryId">Catégorie</label>
                     <select id="categoryId" name="categoryId" class="form-select">
                         <option value="">Toutes les catégories</option>
-                        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+                        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == categoryId}"></option> <!--la catégorie choisie reste sélectionnée-->
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label small fw-semibold" for="urgent">Urgence</label>
-                    <select id="urgent" name="urgent" class="form-select">
-                        <option value="">Toutes</option>
-                        <option value="true">Urgentes</option>
-                        <option value="false">Non urgentes</option>
+                    <select id="urgent" name="urgent" class="form-select" onchange="this.form.submit()"> <!--dès qu'on choisit une option, le formulaire part tout seul, sans cliquer sur un bouton-->
+                    <option value="">Toutes</option>
+                    <option value="true" th:selected="${urgent == true}">Urgentes</option>
+                    <option value="false" th:selected="${urgent == false}">Non urgentes</option>
                     </select>
                 </div>
             </form>
+            <a th:if="${keyword != null or categoryId != null or urgent != null}"
+                th:href="@{/tasks}" class="small d-inline-block mt-2">✕ Effacer les filtres</a>    <!--Il n'apparaît que si un filtre est actif, et ramène à la liste complète-->
         </div>
 
         <!-- Tableau -->
@@ -122,14 +124,15 @@
             </span>
             <ul class="pagination pagination-sm mb-0">
                 <li class="page-item" th:classappend="${currentPage == 0} ? 'disabled'">
-                    <a class="page-link" th:href="@{/tasks(page=${currentPage - 1})}">‹ Précédent</a>
+                    <a class="page-link" th:href="@{/tasks(page=${currentPage - 1}, keyword=${keyword}, categoryId=${categoryId}, urgent=${urgent})}">‹ Précédent</a>
                 </li>
                 <li class="page-item" th:each="p, status : ${pages}"
                     th:classappend="${status.index == currentPage} ? 'active'">
-                    <a class="page-link" th:href="@{/tasks(page=${status.index})}" th:text="${status.index + 1}"></a>
+                    <a class="page-link" th:href="@{/tasks(page=${status.index}, keyword=${keyword}, categoryId=${categoryId}, urgent=${urgent})}" 
+                    th:text="${status.index + 1}"></a>
                 </li>
                 <li class="page-item" th:classappend="${currentPage + 1 >= pages.length} ? 'disabled'">
-                    <a class="page-link" th:href="@{/tasks(page=${currentPage + 1})}">Suivant ›</a>
+                    <a class="page-link" th:href="@{/tasks(page=${currentPage + 1}, keyword=${keyword}, categoryId=${categoryId}, urgent=${urgent})}">Suivant ›</a>
                 </li>
             </ul>
         </div>
