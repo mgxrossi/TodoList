@@ -1,40 +1,45 @@
-Spécifications fonctionnelles
-
-Consulter ses tâches :
-
 F1. Afficher la liste des tâches (indispensable)
-En arrivant sur l'application, l'utilisateur voit la liste de ses tâches sous forme de tableau. Pour chaque tâche sont affichés son nom, sa date d'échéance, sa catégorie, son état et son niveau d'urgence. Les tâches urgentes sont signalées par un badge rouge « Urgent », afin d'attirer immédiatement l'attention. Les tâches sont triées par date d'échéance, de la plus proche à la plus lointaine, pour que l'utilisateur voie en premier ce qu'il doit faire en premier. La liste affiche 5 tâches par page ; des liens de pagination permettent de passer d'une page à l'autre.
+Quand l'utilisateur arrive sur l'application, il voit directement ses tâches dans un tableau. Pour chaque tâche, j'affiche le nom, la date d'échéance, la catégorie, l'état et l'urgence. J'ai ajouté un badge rouge « Urgent » pour que les tâches importantes se voient tout de suite. La liste est triée par date d'échéance : la tâche la plus proche est en haut, pour que l'utilisateur sache quoi faire en premier. J'affiche 5 tâches par page, avec des boutons pour passer d'une page à l'autre.
 
 F2. Rechercher une tâche par mot-clé (indispensable)
-L'utilisateur saisit un mot dans la barre de recherche et valide : seules les tâches dont le nom contient ce mot restent affichées, sans tenir compte des majuscules. Si aucune tâche ne correspond, le message « Aucune tâche trouvée » s'affiche à la place du tableau. Pour retrouver la liste complète, il suffit de vider la barre de recherche.
+L'utilisateur tape un mot dans la barre de recherche et clique sur « Rechercher ». Seules les tâches dont le nom contient ce mot s'affichent, avec ou sans majuscules. Le mot reste écrit dans la barre après la recherche. Si rien ne correspond, le message « Aucune tâche trouvée » apparaît. Un lien « Effacer les filtres » permet de revenir à la liste complète.
 
 F3. Filtrer par catégorie (indispensable)
-Une liste déroulante placée au-dessus du tableau propose toutes les catégories existantes. Lorsque l'utilisateur en choisit une, seules les tâches de cette catégorie restent affichées. Le choix « Toutes les catégories » retire le filtre et réaffiche toutes les tâches.
+Au-dessus du tableau, une liste déroulante contient toutes les catégories. Dès que l'utilisateur en choisit une, seules les tâches de cette catégorie s'affichent. S'il choisit « Toutes les catégories », il retrouve toute la liste.
 
 F4. Filtrer par urgence (indispensable)
-Une seconde liste déroulante propose trois choix : « Toutes », « Urgentes » et « Non urgentes ». Elle permet par exemple à l'utilisateur de n'afficher que les tâches qui pressent, pour s'en occuper en priorité. Si aucune tâche ne correspond au filtre choisi, un message l'indique.
+Une deuxième liste déroulante propose « Toutes », « Urgentes » ou « Non urgentes ». Par exemple, l'utilisateur peut n'afficher que les tâches urgentes pour s'en occuper en priorité. Si aucune tâche ne correspond, un message le lui indique.
+
 Gérer ses tâches
 
 F5. Ajouter une tâche (indispensable)
-En cliquant sur « Nouvelle tâche », l'utilisateur ouvre un formulaire vide. Il y saisit le nom de la tâche, une description s'il le souhaite, et sa date d'échéance, c'est-à-dire le jour où la tâche doit être réalisée. Il choisit ensuite son état (« À faire » par défaut), coche la case « Tâche urgente » si besoin, et sélectionne obligatoirement une catégorie dans la liste déroulante. Lorsqu'il clique sur « Enregistrer », le formulaire est vérifié (voir F8) ; si tout est correct, la tâche est enregistrée et l'utilisateur est renvoyé vers la liste, où sa nouvelle tâche apparaît. Le bouton « Annuler » ramène à la liste sans rien enregistrer.
+Le bouton « Ajouter une tâche » ouvre un formulaire vide. L'utilisateur y écrit le nom de la tâche, une description s'il le souhaite, et la date d'échéance, c'est-à-dire le jour où la tâche doit être faite. Il choisit l'état (« À faire » par défaut), coche « Tâche urgente » si besoin, et doit obligatoirement choisir une catégorie. Quand il clique sur « Enregistrer », le formulaire est vérifié (voir F8). Si tout est bon, la tâche est enregistrée et il revient à la liste, avec le message « Tâche enregistrée ». Le bouton « Annuler » le ramène à la liste sans rien enregistrer.
 
 F6. Modifier une tâche (indispensable)
-Chaque ligne du tableau comporte un bouton « Modifier ». Il ouvre le même formulaire que pour l'ajout, mais déjà rempli avec les informations de la tâche choisie. L'utilisateur peut alors tout changer : corriger le nom, repousser la date d'échéance, faire avancer l'état de la tâche, changer sa catégorie, ou encore cocher ou décocher « Tâche urgente » pour la faire passer de non urgente à urgente, et inversement. Les mêmes vérifications qu'à l'ajout s'appliquent avant l'enregistrement.
+Chaque ligne du tableau a un bouton « Modifier ». Il ouvre le même formulaire que pour l'ajout, mais déjà rempli avec les informations de la tâche. L'utilisateur peut tout changer : le nom, la date, l'état, la catégorie, ou encore cocher ou décocher « Tâche urgente » quand une tâche devient urgente (ou ne l'est plus). Les vérifications sont les mêmes qu'à l'ajout.
 
 F7. Supprimer une tâche (indispensable)
-Chaque ligne du tableau comporte aussi un bouton « Supprimer ». Avant d'effacer la tâche, l'application demande une confirmation (« Voulez-vous vraiment supprimer cette tâche ? »), afin d'éviter une suppression par erreur. Si l'utilisateur confirme, la tâche est définitivement supprimée et il reste sur la même page de la liste ; s'il annule, rien ne change.
+Chaque ligne a aussi un bouton « Supprimer ». Avant de supprimer, l'application demande « Voulez-vous vraiment supprimer cette tâche ? », pour éviter les erreurs. Si l'utilisateur confirme, la tâche est supprimée et il reste sur la même page de la liste, avec le message « Tâche supprimée ». S'il annule, rien ne change.
 
 F8. Vérifier le formulaire (indispensable)
-À chaque enregistrement, qu'il s'agisse d'un ajout ou d'une modification, l'application vérifie que le nom est rempli (entre 2 et 100 caractères), que la date d'échéance est renseignée, qu'une catégorie a été choisie et que la description ne dépasse pas 500 caractères. Si l'une de ces règles n'est pas respectée, rien n'est enregistré : le formulaire est réaffiché avec les informations déjà saisies, pour que l'utilisateur n'ait pas à tout retaper, et un message d'erreur apparaît en rouge sous chaque champ à corriger, par exemple « Le nom est obligatoire » ou « La catégorie est obligatoire ».
+À chaque enregistrement (ajout ou modification), je vérifie que :
 
-Gérer les catégories :
+le nom est rempli et fait entre 2 et 100 caractères ;
+la date d'échéance est renseignée ;
+une catégorie a été choisie ;
+la description ne dépasse pas 500 caractères.
+
+Si une règle n'est pas respectée, rien n'est enregistré. Le formulaire revient avec ce que l'utilisateur avait déjà tapé, pour qu'il n'ait pas à tout recommencer, et un message rouge apparaît sous le champ à corriger, par exemple « Le nom est obligatoire » ou « La catégorie est obligatoire ».
+
+Gérer les catégories
 
 F9. Gérer les catégories (importante)
-Une page « Catégories » affiche la liste des catégories existantes. L'utilisateur peut y créer une nouvelle catégorie en saisissant son nom, qui est obligatoire et doit être différent de ceux des catégories existantes. Il peut aussi supprimer une catégorie qui ne lui sert plus ; la suppression est toutefois refusée, avec un message d'explication, si la catégorie contient encore des tâches, puisque chaque tâche doit garder une catégorie. Quelques catégories (Travail, Perso, Courses) sont créées au premier démarrage de l'application, afin que la liste déroulante du formulaire ne soit jamais vide.
+Une page « Catégories », accessible depuis le menu, affiche toutes les catégories avec le nombre de tâches de chacune. L'utilisateur peut créer une catégorie en donnant son nom, qui est obligatoire et ne doit pas déjà exister (« travail » et « Travail » comptent comme le même nom). Il peut aussi supprimer une catégorie qui ne lui sert plus. Mais si elle contient encore des tâches, la suppression est refusée avec un message, car chaque tâche doit toujours avoir une catégorie. Au premier démarrage, je crée trois catégories (Travail, Perso, Courses) pour que la liste du formulaire ne soit jamais vide.
 
-Bonus
-F10. Afficher les tâches en colonnes (bonus)
-Une page « Vue en colonnes » présente les tâches à la manière d'un tableau Kanban : trois colonnes « À faire », « En cours » et « Terminé », dans lesquelles chaque tâche apparaît sous forme de carte, avec son nom, sa date d'échéance, sa catégorie et, le cas échéant, son badge « Urgent ». L'utilisateur voit ainsi d'un seul coup d'œil où il en est.
+Bonus (non réalisé)
 
-F11. Changer l'état rapidement (bonus)
-Dans la vue en colonnes, chaque carte comporte un bouton « → » qui fait passer la tâche à la colonne suivante (« À faire » → « En cours » → « Terminé »), sans avoir à ouvrir le formulaire de modification. Ce bouton n'apparaît pas sur les tâches déjà terminées.
+F10. Afficher les tâches en colonnes
+Une page présenterait les tâches comme un tableau Kanban, avec trois colonnes « À faire », « En cours » et « Terminé ».
+
+F11. Changer l'état rapidement
+Dans cette vue, un bouton « → » ferait passer une tâche à la colonne suivante sans ouvrir le formulaire.
